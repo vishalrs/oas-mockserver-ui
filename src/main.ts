@@ -2,8 +2,10 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import './style.css'
+import 'primeicons/primeicons.css'
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
+import ToastService from 'primevue/toastservice'
 import { msalInstance } from './auth/msal'
 
 async function startApp() {
@@ -13,6 +15,7 @@ async function startApp() {
   const app = createApp(App)
 
   app.use(router)
+  app.use(ToastService)
   app.use(PrimeVue, {
     license: 'YOUR_PRIMEUI_LICENSE_KEY',
     theme: {
